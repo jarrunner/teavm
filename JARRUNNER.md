@@ -6,22 +6,23 @@ The fork exists so that jr builds from source fixes rather than by editing the g
 
 ## Branches
 
-One branch per upstream release, cut from its tag: `0.16.0-jr` is TeaVM 0.16.0 plus:
+One branch per upstream release, cut from its tag: `0.17.0-jr` is TeaVM 0.17.0 plus:
 
 - `build: make the publication groupId configurable`, so this fork can publish under its own groupId (the default stays `org.teavm`).
 - `c: detect Windows by target when compiling with mingw`: mingw compilers define `__GNUC__`, so a Windows build was classified as UNIX.
-- `c: use the uchar.h fallback for mingw's msvcrt target`: mingw declares `mbrtoc16`/`c16rtomb` only for the UCRT.
 - `c: give Address.add() a void * result`: a `char *` result does not convert to a typed pointer parameter of an `@Import` function.
+
+Older branches: `0.16.0-jr` carried the same three plus `c: use the uchar.h fallback for mingw's msvcrt target` (mingw declares `mbrtoc16`/`c16rtomb` only for the UCRT). That one was dropped at 0.17.0: jr builds with the UCRT llvm-mingw since 1.3.1, so nothing here needs it. TeaVM 0.17.0 added `System.exit` and `Runtime.exit` on the C backend, so jr no longer imports libc's `exit` itself.
 
 ## Artifacts
 
 Published as `io.github.jarrunner.teavm:<artifact>:<upstream version>-jr.<n>`, with the same artifact names as TeaVM (`teavm-core`, `teavm-classlib`, `teavm-tooling`, ...). To build them into the local Maven repository:
 
 ```
-gradlew :core:publishToMavenLocal :classlib:publishToMavenLocal :tools:core:publishToMavenLocal ... -Pteavm.project.version=0.16.0-jr.1 -Pteavm.publish.groupId=io.github.jarrunner.teavm
+gradlew :core:publishToMavenLocal :classlib:publishToMavenLocal :tools:core:publishToMavenLocal ... -Pteavm.project.version=0.17.0-jr.1 -Pteavm.publish.groupId=io.github.jarrunner.teavm
 ```
 
-(jr needs `classlib`, `core`, `extension:apis`, `extension:spi`, `extension:spi-util`, `interop:core`, `jso:apis`, `jso:core`, `jso:impl`, `metaprogramming:api`, `metaprogramming:impl`, `platform`, the seven `relocated:libs:*` projects, and `tools:core`.)
+(jr needs `classlib`, `core`, `extension:apis`, `extension:spi`, `extension:spi-util`, `interop:core`, `jso:apis`, `jso:core`, `jso:impl`, `metaprogramming:api`, `metaprogramming:impl`, `platform`, the seven `relocated:libs:*` projects, `tools:core`, and for the Maven build `tools:maven:plugin` and `tools:deobfuscator-wasm-gc`: 22 artifacts in all.)
 
 ## New upstream release
 
