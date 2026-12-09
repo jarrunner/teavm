@@ -1,5 +1,7 @@
 # TeaVM
 
+> **This is jarrunner's fork of TeaVM**, kept for [jr](https://github.com/jarrunner/jr), a Java launcher compiled to a native program through TeaVM's C backend. The default branch, `0.17.0-jr`, is TeaVM 0.17.0 plus a few small C-backend fixes, one commit each, all offered upstream. It is on Maven Central as `io.github.jarrunner.teavm:<artifact>:0.17.0-jr.1`. What each commit fixes, and how releases are made: [JARRUNNER.md](JARRUNNER.md). For TeaVM itself, its issues and its documentation, go to [konsoletyper/teavm](https://github.com/konsoletyper/teavm) and [teavm.org](https://teavm.org). The rest of this page is TeaVM's own README.
+
 [![.github/workflows/ci.yml](https://github.com/konsoletyper/teavm/actions/workflows/ci.yml/badge.svg)](https://github.com/konsoletyper/teavm/actions/workflows/ci.yml)
 [![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.teavm/teavm-maven-plugin/badge.svg)](https://maven-badges.herokuapp.com/maven-central/org.teavm/teavm-maven-plugin) 
 [![Download](https://teavm.org/maven/latestBadge.svg)](https://teavm.org/maven/_latest)
